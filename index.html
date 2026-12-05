@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevStudy Workspace — مساعدك الشخصي لتنظيم المذاكرة والمشاريع البرمجية</title>
+  <meta
+    name="description"
+    content="مساحة عمل متكاملة للمطورين والطلاب تجمع خطط المذاكرة، إدارة المشاريع البرمجية، مكتبة الأكواد، ومؤقت التركيز في مكان واحد."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--primary" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--secondary" aria-hidden="true"></div>
+
+  <!-- Header / Navbar -->
+  <header class="navbar" id="top">
+    <div class="container navbar__inner">
+      <a href="#top" class="brand" aria-label="DevStudy Workspace">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2" />
+            <path d="M9 9L7 12L9 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M15 9L17 12L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M13 8L11 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>DevStudy</strong>
+          <small>Workspace</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#workspace-demo">المعاينة الحية</a>
+        <a href="#features">المميزات</a>
+        <a href="#workflow">آلية العمل</a>
+        <a href="#pricing">الخطط</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggle"
+          aria-label="تبديل المظهر الفاتح والداكن"
+          title="تبديل المظهر"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn--ghost hide-sm" data-open-modal="login">
+          إعداد المسار
+        </button>
+        <a href="app.html" class="btn btn--primary">
+          ابدأ مجاناً
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobileMenuToggle"
+          aria-label="فتح القائمة"
+          aria-expanded="false"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#workspace-demo">المعاينة الحية</a>
+      <a href="#features">المميزات</a>
+      <a href="#workflow">آلية العمل</a>
+      <a href="#pricing">الخطط</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+      <div class="mobile-nav__cta">
+        <button type="button" class="btn btn--ghost" data-open-modal="login">إعداد المسار</button>
+        <a href="app.html" class="btn btn--primary">ابدأ مجاناً</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero__container">
+        <div class="hero__badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>مساعدك الشخصي لتنظيم المذاكرة وبناء المشاريع • v2.4</span>
+        </div>
+
+        <h1 class="hero__title">
+          رتّب <span class="text-gradient">مذاكرتك البرمجية</span><br />
+          وأنجز مشاريعك في مساحة عمل واحدة
+        </h1>
+
+        <p class="hero__subtitle">
+          توقف عن التشتت بين عشرات التطبيقات والملاحظات المتفرقة.
+          <strong>DevStudy Workspace</strong> يجمع خرائط التعلم، لوحة مهام المشاريع، مكتبة الأكواد،
+          ومؤقت التركيز الذكي في بيئة سريعة مصممة لعقلية المطور.
+        </p>
+
+        <div class="hero__actions">
+          <a href="app.html" class="btn btn--primary btn--lg">
+            افتح مساحتك مجاناً
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="#workspace-demo" class="btn btn--outline btn--lg">
+            جرّب المعاينة السريعة
+          </a>
+        </div>
+
+        <div class="hero__meta">
+          <div class="meta-item">
+            <span class="meta-item__value">+14,500</span>
+            <span class="meta-item__label">طالب ومطور يستخدمون المنصة</span>
+          </div>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <div class="meta-item">
+            <span class="meta-item__value">GitHub &amp; VS Code</span>
+            <span class="meta-item__label">مزامنة فورية للمستودعات</span>
+          </div>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <div class="meta-item">
+            <span class="meta-item__value">Local-First</span>
+            <span class="meta-item__label">يعمل بسلاسة حتى بدون إنترنت</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Workspace Preview -->
+      <div class="container" id="workspace-demo">
+        <div class="workspace-shell" role="region" aria-label="معاينة تفاعلية لمساحة العمل">
+          <div class="workspace-shell__topbar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="workspace-tabs" role="tablist" aria-label="أقسام مساحة العمل">
+              <button
+                type="button"
+                class="workspace-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-tab="study"
+              >
+                خطة المذاكرة
+              </button>
+              <button
+                type="button"
+                class="workspace-tab"
+                role="tab"
+                aria-selected="false"
+                data-tab="projects"
+              >
+                لوحة المشروع
+              </button>
+              <button
+                type="button"
+                class="workspace-tab"
+                role="tab"
+                aria-selected="false"
+                data-tab="snippets"
+              >
+                مكتبة الأكواد
+              </button>
+            </div>
+            <div class="workspace-shortcut" title="البحث السريع بالأوامر">
+              <kbd dir="ltr">Ctrl + K</kbd>
+            </div>
+          </div>
+
+          <div class="workspace-shell__body">
+            <!-- Sidebar inside Demo -->
+            <aside class="ws-sidebar">
+              <div class="ws-card ws-timer">
+                <div class="ws-timer__header">
+                  <span class="ws-label">جلسة تركيز (Pomodoro)</span>
+                  <span class="ws-badge ws-badge--emerald" id="timerStatus">جاهز</span>
+                </div>
+                <div class="ws-timer__clock" id="timerDisplay" dir="ltr">25:00</div>
+                <p class="ws-timer__task">المهمة الحالية: هياكل البيانات — Trees</p>
+                <div class="ws-timer__controls">
+                  <button type="button" class="btn btn--primary btn--sm" id="timerStartBtn">ابدأ الجلسة</button>
+                  <button type="button" class="btn btn--ghost btn--sm" id="timerResetBtn">إعادة</button>
+                </div>
+              </div>
+
+              <div class="ws-card ws-progress-card">
+                <div class="ws-progress-card__head">
+                  <span class="ws-label">تقدم اليوم</span>
+                  <strong id="progressPercent">50%</strong>
+                </div>
+                <div class="progress-track" aria-hidden="true">
+                  <div class="progress-fill" id="progressBar" style="width: 50%"></div>
+                </div>
+                <p class="ws-muted" id="progressSummary">تم إنجاز 2 من 4 مهام دراسية</p>
+              </div>
+
+              <div class="ws-card ws-ai-tip">
+                <div class="ws-ai-tip__title">
+                  <span class="sparkle" aria-hidden="true">✦</span>
+                  توصية المساعد الذكي
+                </div>
+                <p>
+                  أنهيت 3 مسائل على <code dir="ltr">Binary Trees</code> أمس. يُنصح بمراجعة
+                  <code dir="ltr">DFS Recursion</code> لمدة 20 دقيقة قبل البدء في مشروع الـ API.
+                </p>
+              </div>
+            </aside>
+
+            <!-- Main Interactive Panel -->
+            <div class="ws-main">
+              <!-- Tab 1: Study Checklist -->
+              <div class="ws-panel is-active" data-panel="study">
+                <div class="ws-panel__header">
+                  <div>
+                    <h3>مسار Backend &amp; Algorithms — الأسبوع الرابع</h3>
+                    <p>اضغط على أي مهمة لتجربة تحديث التقدم المباشر داخل مساحة العمل</p>
+                  </div>
+                  <span class="ws-chip" dir="ltr">Streak: 12 days 🔥</span>
+                </div>
+
+                <ul class="task-list" id="studyTaskList">
+                  <li class="task-item is-done">
+                    <label>
+                      <input type="checkbox" checked />
+                      <span class="task-check"></span>
+                      <span class="task-title">مراجعة تعقيد الخوارزميات Big-O وحل 3 مسائل متوسطة</span>
+                    </label>
+                    <span class="task-tag tag--algo" dir="ltr">Algorithms</span>
+                  </li>
+                  <li class="task-item is-done">
+                    <label>
+                      <input type="checkbox" checked />
+                      <span class="task-check"></span>
+                      <span class="task-title">تلخيص JWT Authentication &amp; Refresh Tokens في Markdown</span>
+                    </label>
+                    <span class="task-tag tag--backend" dir="ltr">Node.js</span>
+                  </li>
+                  <li class="task-item">
+                    <label>
+                      <input type="checkbox" />
+                      <span class="task-check"></span>
+                      <span class="task-title">بناء وحدة Rate Limiting مع Redis في مشروع التخرج</span>
+                    </label>
+                    <span class="task-tag tag--project" dir="ltr">Project</span>
+                  </li>
+                  <li class="task-item">
+                    <label>
+                      <input type="checkbox" />
+                      <span class="task-check"></span>
+                      <span class="task-title">كتابة اختبارات Unit Tests لنقاط نهاية المستخدمين</span>
+                    </label>
+                    <span class="task-tag tag--test" dir="ltr">Vitest</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Tab 2: Project Kanban -->
+              <div class="ws-panel" data-panel="projects" hidden>
+                <div class="ws-panel__header">
+                  <div>
+                    <h3>مشروع: TaskFlow API &amp; Dashboard</h3>
+                    <p>تتبع المهام البرمجية المرتبطة مباشرة بـ GitHub Pull Requests</p>
+                  </div>
+                  <span class="ws-chip" dir="ltr">branch: feat/auth-v2</span>
+                </div>
+
+                <div class="kanban-grid">
+                  <div class="kanban-col">
+                    <div class="kanban-col__head">
+                      <span>قيد الانتظار</span>
+                      <span class="count">2</span>
+                    </div>
+                    <div class="kanban-card">
+                      <strong>إعداد Docker Compose للبيئة المحلية</strong>
+                      <span dir="ltr">#42 • DevOps</span>
+                    </div>
+                    <div class="kanban-card">
+                      <strong>توثيق API عبر Swagger / OpenAPI</strong>
+                      <span dir="ltr">#45 • Docs</span>
+                    </div>
+                  </div>
+
+                  <div class="kanban-col">
+                    <div class="kanban-col__head">
+                      <span>جاري التنفيذ</span>
+                      <span class="count">2</span>
+                    </div>
+                    <div class="kanban-card is-highlight">
+                      <strong>ربط تسجيل الدخول عبر OAuth 2.0</strong>
+                      <span dir="ltr">PR #39 • Active</span>
+                    </div>
+                    <div class="kanban-card">
+                      <strong>تحسين استعلامات PostgreSQL Indexes</strong>
+                      <span dir="ltr">#40 • Performance</span>
+                    </div>
+                  </div>
+
+                  <div class="kanban-col">
+                    <div class="kanban-col__head">
+                      <span>مكتمل</span>
+                      <span class="count">2</span>
+                    </div>
+                    <div class="kanban-card is-done">
+                      <strong>تهيئة Schema قاعدة البيانات Prisma</strong>
+                      <span dir="ltr">Merged ✓</span>
+                    </div>
+                    <div class="kanban-card is-done">
+                      <strong>إعداد CI Pipeline عبر GitHub Actions</strong>
+                      <span dir="ltr">Merged ✓</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 3: Code Snippets -->
+              <div class="ws-panel" data-panel="snippets" hidden>
+                <div class="ws-panel__header">
+                  <div>
+                    <h3>مكتبة الأكواد والملاحظات التقنية</h3>
+                    <p>احفظ الحلول المتكررة والأنماط المهمة مع وسوم قابلة للبحث السريع</p>
+                  </div>
+                  <button type="button" class="btn btn--ghost btn--sm" id="copySnippetBtn">
+                    نسخ الكود
+                  </button>
+                </div>
+
+                <div class="code-window" dir="ltr">
+                  <div class="code-window__bar">
+                    <span>debounced-search.ts</span>
+                    <span>TypeScript • Hooks</span>
+                  </div>
+                  <pre><code id="snippetCode">import { useEffect, useState } from "react";
+
+export function useDebounce&lt;T&gt;(value: T, delayMs = 300): T {
+  const [debounced, setDebounced] = useState&lt;T&gt;(value);
+
+  useEffect(() =&gt; {
+    const timer = setTimeout(() =&gt; setDebounced(value), delayMs);
+    return () =&gt; clearTimeout(timer);
+  }, [value, delayMs]);
+
+  return debounced;
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pain vs Solution Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">لماذا DevStudy Workspace؟</span>
+          <h2>وداعاً لفوضى المذاكرة والمشاريع غير المكتملة</h2>
+          <p>
+            معظم أدوات الإنتاجية العامة لا تفهم طبيعة المذاكرة البرمجية التي تحتاج ربطاً مستمراً بين الفهم النظري وكتابة الكود.
+          </p>
+        </div>
+
+        <div class="comparison-grid">
+          <article class="compare-card compare-card--before">
+            <span class="compare-badge">الوضع التقليدي المشتت</span>
+            <h3>ملفات مبعثرة وبداية متكررة من الصفر</h3>
+            <ul>
+              <li>ملاحظات الكورسات في تطبيق، والمشاريع في أداة أخرى، والأكواد في ملفات نصية.</li>
+              <li>تراكم المشاريع الجانبية التي تتوقف بعد الأسبوع الأول لغياب خطة واضحة.</li>
+              <li>نسيان المفاهيم والحلول التي تعلمتها بمجرد الانتقال لموضوع جديد.</li>
+            </ul>
+          </article>
+
+          <article class="compare-card compare-card--after">
+            <span class="compare-badge">مع DevStudy Workspace</span>
+            <h3>نظام متكامل يحول المعرفة إلى مشاريع منجزة</h3>
+            <ul>
+              <li>ربط كل درس أو مفهوم تقني بمهمة تطبيقية فعلية داخل مشروعك البرمجي.</li>
+              <li>تقسيم المشاريع الكبيرة إلى مراحل قصيرة قابلة للتنفيذ مع تتبع فوري.</li>
+              <li>جدولة مراجعة ذكية (Spaced Repetition) لترسيخ الخوارزميات والأوامر.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Bento Grid -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">قدرات مصممة للمطورين</span>
+          <h2>كل ما تحتاجه لتتعلم أسرع وتبني بثقة</h2>
+          <p>أدوات عملية خفيفة وسريعة لا تبطئ يومك، بل تدفعك للإنجاز الفعلي.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="feature-card feature-card--wide">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 3v18h18" />
+                <path d="M7 14l4-4 4 3 5-6" />
+              </svg>
+            </div>
+            <h3>خرائط تعلم تفاعلية (Study Roadmaps)</h3>
+            <p>
+              أنشئ مسارك الخاص أو ابدأ بقوالب جاهزة لتطوير الويب، الذكاء الاصطناعي، وهياكل البيانات، مع حساب تلقائي لنسبة التقدم وساعات التركيز.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="7" height="16" rx="2" />
+                <rect x="14" y="4" width="7" height="10" rx="2" />
+              </svg>
+            </div>
+            <h3>لوحات Kanban للمشاريع</h3>
+            <p>
+              قسّم أفكارك البرمجية إلى مهام واضحة، وحدد الأولويات والـ Milestones المرتبطة بكل إصدار.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <h3>ملاحظات Markdown + Snippets</h3>
+            <p>
+              اكتب ملخصاتك واحفظ مقتطفات الكود بتمييز الألوان لأكثر من 40 لغة برمجة مع بحث فوري.
+            </p>
+          </article>
+
+          <article class="feature-card feature-card--wide">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15 14" />
+              </svg>
+            </div>
+            <h3>مؤقت تركيز وتحليلات أسبوعية</h3>
+            <p>
+              اربط جلسات البومودورو بموادك ومشاريعك لتعرف بدقة أين يذهب وقتك، مع تقارير أسبوعية توضح ساعات التركيز وتيرة إنجازك.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
+              </svg>
+            </div>
+            <h3>مساعد AI في سياق مذاكرتك</h3>
+            <p>
+              يولّد لك خطط مراجعة، أسئلة اختبار سريعة، وتفسيرات مبسطة للمفاهيم الصعبة من ملاحظاتك.
+            </p>
+          </article>
+
+          <article class="feature-card feature-card--wide">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
+            </div>
+            <h3>تكامل ذكي مع GitHub وأدوات المطورين</h3>
+            <p>
+              استورد الـ Issues والـ Pull Requests تلقائياً إلى لوحة مهامك، وصدر ملاحظاتك بصيغة Markdown في أي وقت بدون احتكار لبياناتك.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section class="section section--tinted" id="workflow">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">رحلتك في 3 خطوات</span>
+          <h2>من الفوضى إلى روتين برمجي منتظم</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number" dir="ltr">01</span>
+            <h3>اختر مسارك ومشروعك</h3>
+            <p>
+              ابدأ بقالب جاهز (مثل Full-Stack أو Data Science) أو أنشئ مساحة مخصصة لمشروع التخرج أو التطبيق الذي تعمل عليه.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-number" dir="ltr">02</span>
+            <h3>ادرس وطبّق بتركيز</h3>
+            <p>
+              شغّل مؤقت التركيز على مهمة محددة، دوّن ملاحظاتك والأكواد المهمة، وأغلق المهام أولاً بأول.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-number" dir="ltr">03</span>
+            <h3>تابع الإنجاز وراجع بذكاء</h3>
+            <p>
+              احصل على ملخص أسبوعي لساعات مذاكرتك وما أُنجز في مشاريعك مع تنبيهات مراجعة ذكية قبل نسيان المفاهيم.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">خطط مرنة وواضحة</span>
+          <h2>ابدأ مجاناً وتوسع عندما تحتاج للمزيد</h2>
+          <p>بدون تعقيد أو رسوم مخفية. خصم خاص للطلاب بالإيميل الجامعي.</p>
+
+          <div class="billing-toggle" role="group" aria-label="فترة الفوترة">
+            <button type="button" class="billing-btn is-active" data-billing="monthly">شهري</button>
+            <button type="button" class="billing-btn" data-billing="yearly">
+              سنوي
+              <span class="save-pill">وفّر 25%</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-card__head">
+              <h3>البداية Free</h3>
+              <p>مناسبة للتجربة وتنظيم المذاكرة الشخصية</p>
+            </div>
+            <div class="price-card__amount">
+              <strong data-price-monthly="$0" data-price-yearly="$0" dir="ltr">$0</strong>
+              <span>/ للأبد</span>
+            </div>
+            <ul class="price-list">
+              <li>حتى 3 مشاريع برمجية نشطة</li>
+              <li>خرائط مذاكرة وملاحظات Markdown غير محدودة</li>
+              <li>مؤقت بومودورو وتتبع التقدم اليومي</li>
+              <li>تخزين محلي سريع وتصدير Markdown</li>
+            </ul>
+            <button type="button" class="btn btn--outline btn--full" data-open-modal="signup">
+              ابدأ مجاناً
+            </button>
+          </article>
+
+          <article class="price-card price-card--featured">
+            <span class="popular-badge">الأكثر اختياراً</span>
+            <div class="price-card__head">
+              <h3>المحترف Pro</h3>
+              <p>للمطورين الجادين وبناء البورتفوليو</p>
+            </div>
+            <div class="price-card__amount">
+              <strong data-price-monthly="$9" data-price-yearly="$7" dir="ltr">$9</strong>
+              <span>/ شهرياً</span>
+            </div>
+            <ul class="price-list">
+              <li>مشاريع ومكتبة أكواد غير محدودة</li>
+              <li>مزامنة سحابية فورية عبر جميع الأجهزة</li>
+              <li>تكامل ثنائي مع GitHub Issues &amp; PRs</li>
+              <li>مساعد AI لتلخيص المذاكرة وتوليد الاختبارات</li>
+              <li>تقارير إنتاجية وتحليلات متقدمة</li>
+            </ul>
+            <button type="button" class="btn btn--primary btn--full" data-open-modal="signup">
+              جرّب Pro مجاناً 14 يوماً
+            </button>
+          </article>
+
+          <article class="price-card">
+            <div class="price-card__head">
+              <h3>الطلاب والفرق Campus</h3>
+              <p>مثالية لمشاريع التخرج ومجموعات المذاكرة</p>
+            </div>
+            <div class="price-card__amount">
+              <strong data-price-monthly="$5" data-price-yearly="$4" dir="ltr">$5</strong>
+              <span>/ عضو شهرياً</span>
+            </div>
+            <ul class="price-list">
+              <li>كل مميزات خطة Pro بالكامل</li>
+              <li>مساحات عمل مشتركة حتى 6 أعضاء</li>
+              <li>توزيع المهام وتتبع GitHub للفريق</li>
+              <li>دعم أولوية ومراجعة أسبوعية للتقدم</li>
+            </ul>
+            <button type="button" class="btn btn--outline btn--full" data-open-modal="signup">
+              تفعيل خطة الطلاب
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">تجارب حقيقية</span>
+          <h2>ماذا يقول المطورون والطلاب؟</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="testimonial-card">
+            <p>
+              «كنت أبدأ 5 كورسات في وقت واحد ولا أكمل أياً منها. تقسيم الخطة مع مؤقت التركيز ساعدني أنهي مسار Backend كامل وأطلق أول مشروع فعلي خلال شهرين.»
+            </p>
+            <footer>
+              <div class="avatar" aria-hidden="true">أ</div>
+              <div>
+                <strong>أحمد سامي</strong>
+                <span>مطور Backend • القاهرة</span>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <p>
+              «ميزة ربط الملاحظات بمكتبة الأكواد واختصار Ctrl+K وفّرت عليّ وقتاً ضخماً أثناء التحضير لمقابلات العمل وحل مسائل الخوارزميات.»
+            </p>
+            <footer>
+              <div class="avatar" aria-hidden="true">س</div>
+              <div>
+                <strong>سارة المنصور</strong>
+                <span>مهندسة برمجيات • الرياض</span>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <p>
+              «استخدمناه أنا وفريق مشروع التخرج. وجود المهام البرمجية ومراجع المذاكرة في مكان واحد أنهى الفوضى تماماً قبل المناقشة.»
+            </p>
+            <footer>
+              <div class="avatar" aria-hidden="true">ي</div>
+              <div>
+                <strong>يوسف خالد</strong>
+                <span>طالب علوم حاسب • عمّان</span>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <span class="section-eyebrow">إجابات سريعة</span>
+          <h2>الأسئلة الشائعة</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>هل أحتاج لتثبيت برامج معقدة لاستخدام DevStudy Workspace؟</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                لا، المنصة تعمل مباشرة من المتصفح بسرعة فائقة مع دعم التثبيت كتطبيق سطح مكتب (PWA)، وتحفظ بياناتك محلياً لتتمكن من المذاكرة حتى عند انقطاع الإنترنت.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>هل يمكنني استيراد ملاحظاتي الحالية من Notion أو ملفات Markdown؟</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                نعم بالتأكيد. يمكنك استيراد مجلدات Markdown كاملة بضغطة زر مع الحفاظ على تنسيق الأكواد والروابط، كما يمكنك تصدير بياناتك في أي وقت.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>كيف يعمل التكامل مع GitHub؟</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                بعد ربط حسابك بصلاحيات قراءة أو إدارة المشاريع، تظهر الـ Issues والـ Pull Requests الخاصة بمستودعاتك داخل لوحة المشروع لتتبعها مع خطة مذاكرتك.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>هل الخطة المجانية كافية إذا كنت طالباً في بداية الطريق؟</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                نعم، الخطة المجانية تمنحك خرائط مذاكرة وملاحظات غير محدودة مع 3 مشاريع نشطة ومؤقت التركيز بدون أي قيود زمنية.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-banner__content">
+            <h2>جاهز تبدأ أسبوعك القادم بتركيز وتنظيم حقيقي؟</h2>
+            <p>أنشئ مساحة عملك في أقل من دقيقة، وابدأ أول خطة مذاكرة ومشروع برمجي منظم اليوم.</p>
+          </div>
+          <div class="cta-banner__actions">
+            <a href="app.html" class="btn btn--primary btn--lg">
+              افتح مساحة العمل الآن
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#top" class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2" />
+              <path d="M9 9L7 12L9 15M15 9L17 12L15 15M13 8L11 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand__text">
+            <strong>DevStudy</strong>
+            <small>Workspace</small>
+          </span>
+        </a>
+        <p>مساعد شخصي يجمع تنظيم المذاكرة وبناء المشاريع البرمجية في بيئة هادئة وسريعة.</p>
+      </div>
+
+      <div class="footer__links">
+        <div>
+          <h4>المنتج</h4>
+          <a href="#workspace-demo">المعاينة الحية</a>
+          <a href="#features">المميزات</a>
+          <a href="#pricing">الأسعار</a>
+        </div>
+        <div>
+          <h4>المصادر</h4>
+          <a href="#workflow">آلية العمل</a>
+          <a href="#faq">الأسئلة الشائعة</a>
+          <a href="#top">قوالب المذاكرة</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <span>© 2026 DevStudy Workspace. جميع الحقوق محفوظة.</span>
+      <span dir="ltr">Built for developers &amp; lifelong learners.</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Auth / Early Access Modal -->
+  <div class="modal-backdrop" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button type="button" class="modal__close" id="closeModalBtn" aria-label="إغلاق النافذة">×</button>
+      <div class="modal__head">
+        <span class="section-eyebrow" id="modalEyebrow">حساب جديد</span>
+        <h3 id="modalTitle">أنشئ مساحة DevStudy مجاناً</h3>
+        <p id="modalDesc">أدخل بريدك الإلكتروني واختر مسارك الأول للبدء فوراً.</p>
+      </div>
+
+      <form id="authForm" class="modal__form">
+        <div class="field">
+          <label for="userEmail">البريد الإلكتروني</label>
+          <input
+            type="email"
+            id="userEmail"
+            required
+            placeholder="you@example.com"
+            dir="ltr"
+          />
+        </div>
+
+        <div class="field" id="trackField">
+          <label for="userTrack">المسار الأساسي الآن</label>
+          <select id="userTrack">
+            <option value="fullstack">تطوير الويب المتكامل (Full-Stack)</option>
+            <option value="backend">تطوير الأنظمة الخلفية (Backend &amp; APIs)</option>
+            <option value="ai">الذكاء الاصطناعي وعلوم البيانات</option>
+            <option value="cs">أساسيات علوم الحاسب وحل المسائل</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full" id="modalSubmitBtn">
+          تأكيد وإنشاء المساحة
+        </button>
+      </form>
+
+      <div class="modal__success" id="modalSuccess" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h4>مساحتك جاهزة للانطلاق!</h4>
+        <p id="successMessage"></p>
+        <a href="app.html" class="btn btn--primary btn--full" style="margin-bottom: 0.6rem;">
+          دخول إلى مساحة العمل الآن
+        </a>
+        <button type="button" class="btn btn--outline btn--full" id="doneModalBtn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
