@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://e555592.github.io/devstudy-workspace/sitemap.xml
