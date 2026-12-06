@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الصفحة غير موجودة — DevStudy Workspace</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#080c14" />
+  <link rel="icon" href="/devstudy-workspace/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/devstudy-workspace/styles.css" />
+  <style>
+    .nf { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 2rem 1.25rem; }
+    .nf__code { font-family: var(--font-mono); font-size: clamp(4rem, 14vw, 7rem); font-weight: 800; color: var(--primary); line-height: 1; margin: 0; }
+    .nf h1 { margin: 0.6rem 0 0.4rem; font-size: 1.6rem; }
+    .nf p { margin: 0 0 1.6rem; color: var(--text-muted); }
+    .nf__actions { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; }
+  </style>
+  <script>
+    try {
+      var t = localStorage.getItem("devstudy-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <main class="nf">
+    <div>
+      <p class="nf__code" dir="ltr">404</p>
+      <h1>الصفحة غير موجودة</h1>
+      <p>الرابط الذي فتحته غير صحيح أو تم نقله.</p>
+      <div class="nf__actions">
+        <a class="btn btn--primary" href="/devstudy-workspace/index.html">الصفحة الرئيسية</a>
+        <a class="btn btn--outline" href="/devstudy-workspace/app.html">فتح مساحة العمل</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

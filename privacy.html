@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سياسة الخصوصية — DevStudy Workspace</title>
+  <meta name="description" content="كيف يتعامل DevStudy Workspace مع بياناتك: ما الذي نجمعه وما الذي يبقى على جهازك فقط." />
+  <meta name="theme-color" content="#080c14" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .doc { max-width: 760px; margin: 0 auto; padding: 3rem 1.25rem 4rem; line-height: 1.9; }
+    .doc h1 { font-size: 1.9rem; margin: 0 0 0.4rem; }
+    .doc h2 { font-size: 1.15rem; margin: 2rem 0 0.4rem; color: var(--primary); }
+    .doc p, .doc li { color: var(--text-muted); }
+    .doc ul { padding-inline-start: 1.2rem; }
+    .doc a { color: var(--primary); text-decoration: underline; }
+    .doc .back { display: inline-block; margin-bottom: 1.5rem; }
+  </style>
+  <script>
+    try {
+      var t = localStorage.getItem("devstudy-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <main class="doc">
+    <a class="back" href="index.html">← العودة إلى الصفحة الرئيسية</a>
+    <h1>سياسة الخصوصية</h1>
+    <p>آخر تحديث: 5 ديسمبر 2026</p>
+
+    <h2>ما الذي يبقى على جهازك فقط</h2>
+    <p>
+      بيانات التطبيق (المهام، بطاقات المشاريع، مقتطفات الأكواد، سجل جلسات التركيز، والمظهر المفضل)
+      تُحفظ داخل متصفحك عبر <span dir="ltr">localStorage</span> ولا تُرسل إلى أي خادم. لذلك لا نستطيع
+      الاطلاع عليها، ولا تنتقل بين أجهزتك، وقد تُفقد إذا مسحت بيانات المتصفح. استخدم زر التصدير في التطبيق
+      لحفظ نسخة احتياطية.
+    </p>
+
+    <h2>ما الذي نستلمه</h2>
+    <p>
+      عند إنشاء حساب من الصفحة الرئيسية، يُرسل <strong>بريدك الإلكتروني</strong> و<strong>المسار الذي اخترته</strong>
+      إلى صاحب الموقع عبر خدمة <span dir="ltr">Web3Forms</span>. لا نطلب أي بيانات أخرى. أما تسجيل الدخول
+      وخيار "تخطي والدخول مباشرة" فلا يرسلان شيئاً.
+    </p>
+
+    <h2>كيف نستخدم بريدك</h2>
+    <p>
+      نستخدمه للتواصل بخصوص DevStudy Workspace فقط، ولا نبيعه. يمكنك طلب حذف بريدك في أي وقت بالتواصل مع صاحب
+      الموقع عبر <a href="https://github.com/E555592" rel="noopener">صفحته على GitHub</a>.
+    </p>
+
+    <h2>خدمات طرف ثالث</h2>
+    <ul>
+      <li><strong>Web3Forms</strong>: تستقبل نموذج التسجيل وتمرره إلى بريد صاحب الموقع.</li>
+      <li><strong>Google Fonts</strong>: لتحميل الخطوط، وقد تستلم Google عنوان الـ IP الخاص بك عند التحميل.</li>
+      <li><strong>GitHub Pages</strong>: يستضيف الموقع، وقد يسجّل بيانات الزيارة وفق سياسته.</li>
+    </ul>
+
+    <h2>ملفات تعريف الارتباط والتحليلات</h2>
+    <p>لا نستخدم ملفات تعريف ارتباط للتتبع ولا أدوات تحليلات.</p>
+
+    <h2>تحديث السياسة</h2>
+    <p>إذا تغيّرت طريقة التعامل مع البيانات سنحدّث هذه الصفحة وتاريخها.</p>
+  </main>
+</body>
+</html>
